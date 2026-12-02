@@ -1,0 +1,18 @@
+Drawing Memory and Temporal Layers
+
+This extension keeps a visual history of drawings on the animation canvas.
+Whenever the live drawing changes (from editing code or moving the shape
+slider), the previous drawing is saved as a translucent "ghost" layer behind
+the current animation. Older ghosts fade more strongly, so you can see how the
+figure evolved over time without losing the current drawing.
+
+Controls (next to the existing shape and speed sliders):
+- fade: how quickly historical layers become transparent
+- layers: how many past drawings stay visible at once
+- freeze: pin the current drawing into history so it stays visible
+- clear: remove all historical layers
+
+Ghosts are drawn fully completed and under the live stroke, so existing
+playback, speed, shape slider, and drawing-library behavior stay the same.
+The feature lives in the canvas render loop and does not change Path/Line/Point
+types or the interpreter.
